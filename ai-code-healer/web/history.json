@@ -1,0 +1,305 @@
+[
+  {
+    "timestamp": "2026-11-10 14:45:46",
+    "command": "python examples/broken_project/app.py",
+    "success": true,
+    "duration_seconds": 0.39,
+    "attempts": [],
+    "output": "Starting inventory pipeline...\nCalculating variance: 8.0\nEngagement Rate: 0\nFinal Cost: 50\nPipeline completed successfully!",
+    "files_modified": []
+  },
+  {
+    "timestamp": "2026-11-10 09:23:13",
+    "command": "python examples/broken_pipeline/pipeline.py",
+    "success": true,
+    "duration_seconds": 7.37,
+    "attempts": [
+      {
+        "attempt": 1,
+        "error_type": "NameError",
+        "error_message": "name 'time' is not defined. Did you forget to import 'time'?",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_pipeline\\pipeline.py",
+        "file_name": "pipeline.py",
+        "line_number": 7,
+        "explanation": "Auto-imported standard library module 'time'",
+        "diff": "--- a/pipeline.py+++ b/pipeline.py@@ -1,3 +1,4 @@+import time\n # Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n \n def run_etl_pipeline(records):\n",
+        "before_code": "# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = records[0]\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n",
+        "after_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = records[0]\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n"
+      },
+      {
+        "attempt": 2,
+        "error_type": "IndexError",
+        "error_message": "list index out of range",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_pipeline\\pipeline.py",
+        "file_name": "pipeline.py",
+        "line_number": 11,
+        "explanation": "Added safe list bounds check: len(records) > 0",
+        "diff": "--- a/pipeline.py+++ b/pipeline.py@@ -8,7 +8,7 @@     time.sleep(0.1)\n \n     # Bug 2: IndexError on empty record slice\n-    primary_record = records[0]\n+    primary_record = (records[0] if len(records) > 0 else None)\n     print(f\"Primary record identifier: {primary_record}\")\n \n     # Bug 3: ZeroDivisionError on batch performance calculation\n",
+        "before_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = records[0]\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n",
+        "after_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = (records[0] if len(records) > 0 else None)\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n"
+      },
+      {
+        "attempt": 3,
+        "error_type": "ZeroDivisionError",
+        "error_message": "division by zero",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_pipeline\\pipeline.py",
+        "file_name": "pipeline.py",
+        "line_number": 17,
+        "explanation": "Added zero-division safety guard on denominator 'total_duration_sec'",
+        "diff": "--- a/pipeline.py+++ b/pipeline.py@@ -14,7 +14,7 @@     # Bug 3: ZeroDivisionError on batch performance calculation\n     total_duration_sec = 0\n     records_count = 50\n-    throughput = records_count / total_duration_sec\n+    throughput = (records_count / total_duration_sec if total_duration_sec != 0 else 0)\n     print(f\"Batch throughput: {throughput} records/sec\")\n \n     print(\"ETL ingestion finished successfully!\")\n",
+        "before_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = (records[0] if len(records) > 0 else None)\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n",
+        "after_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = (records[0] if len(records) > 0 else None)\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = (records_count / total_duration_sec if total_duration_sec != 0 else 0)\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n"
+      }
+    ],
+    "output": "Initiating ETL batch ingestion...\nPrimary record identifier: None\nBatch throughput: 0 records/sec\nETL ingestion finished successfully!",
+    "files_modified": [
+      "pipeline.py"
+    ]
+  },
+  {
+    "timestamp": "2026-11-10 09:23:02",
+    "command": "python examples/broken_api/app.py",
+    "success": true,
+    "duration_seconds": 0.62,
+    "attempts": [],
+    "output": "Parsing payload JSON...\nUser: usr_9982, Role: None\nRequest processed successfully with status 200",
+    "files_modified": []
+  },
+  {
+    "timestamp": "2026-11-10 09:22:57",
+    "command": "python examples/broken_project/app.py",
+    "success": true,
+    "duration_seconds": 0.78,
+    "attempts": [],
+    "output": "Starting inventory pipeline...\nCalculating variance: 8.0\nEngagement Rate: 0\nFinal Cost: 50\nPipeline completed successfully!",
+    "files_modified": []
+  },
+  {
+    "timestamp": "2026-10-26 12:39:09",
+    "command": "python examples/broken_project/app.py",
+    "success": true,
+    "duration_seconds": 0.52,
+    "attempts": [],
+    "output": "Starting inventory pipeline...\nCalculating variance: 8.0\nEngagement Rate: 0\nFinal Cost: 50\nPipeline completed successfully!",
+    "files_modified": []
+  },
+  {
+    "timestamp": "2026-10-26 10:31:31",
+    "command": "python examples/broken_api/app.py",
+    "success": true,
+    "duration_seconds": 0.47,
+    "attempts": [],
+    "output": "Parsing payload JSON...\nUser: usr_9982, Role: None\nRequest processed successfully with status 200",
+    "files_modified": []
+  },
+  {
+    "timestamp": "2026-10-26 10:31:15",
+    "command": "python examples/broken_project/app.py",
+    "success": true,
+    "duration_seconds": 0.54,
+    "attempts": [],
+    "output": "Starting inventory pipeline...\nCalculating variance: 8.0\nEngagement Rate: 0\nFinal Cost: 50\nPipeline completed successfully!",
+    "files_modified": []
+  },
+  {
+    "timestamp": "2026-10-24 12:48:33",
+    "command": "python examples/broken_api/app.py",
+    "success": true,
+    "duration_seconds": 4.39,
+    "attempts": [
+      {
+        "attempt": 1,
+        "error_type": "NameError",
+        "error_message": "name 'json' is not defined. Did you forget to import 'json'?",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_api\\app.py",
+        "file_name": "app.py",
+        "line_number": 6,
+        "explanation": "Auto-imported standard library module 'json'",
+        "diff": "--- a/app.py+++ b/app.py@@ -1,3 +1,4 @@+import json\n # Broken API Service - Demonstrating AI Code Healing on Web Services\n \n def parse_user_request(payload):\n",
+        "before_code": "# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data[\"role\"]\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n",
+        "after_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data[\"role\"]\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n"
+      },
+      {
+        "attempt": 2,
+        "error_type": "KeyError",
+        "error_message": "'role'",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_api\\app.py",
+        "file_name": "app.py",
+        "line_number": 11,
+        "explanation": "Replaced direct key indexing with safe dictionary lookup: data.get(\"role\", None)",
+        "diff": "--- a/app.py+++ b/app.py@@ -8,7 +8,7 @@ \n     # Bug 2: KeyError on missing dictionary key\n     user_id = data[\"user_id\"]\n-    role = data[\"role\"]\n+    role = data.get(\"role\", None)\n     print(f\"User: {user_id}, Role: {role}\")\n \n     # Bug 3: TypeError string concatenation with int\n",
+        "before_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data[\"role\"]\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n",
+        "after_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data.get(\"role\", None)\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n"
+      },
+      {
+        "attempt": 3,
+        "error_type": "TypeError",
+        "error_message": "can only concatenate str (not \"int\") to str",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_api\\app.py",
+        "file_name": "app.py",
+        "line_number": 16,
+        "explanation": "Wrapped variable 'status_code' with str() to fix concatenation type mismatch",
+        "diff": "--- a/app.py+++ b/app.py@@ -13,7 +13,7 @@ \n     # Bug 3: TypeError string concatenation with int\n     status_code = 200\n-    message = \"Request processed successfully with status \" + status_code\n+    message = \"Request processed successfully with status \" + str(status_code)\n     print(message)\n     return True\n \n",
+        "before_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data.get(\"role\", None)\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n",
+        "after_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data.get(\"role\", None)\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + str(status_code)\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n"
+      }
+    ],
+    "output": "Parsing payload JSON...\nUser: usr_9982, Role: None\nRequest processed successfully with status 200",
+    "files_modified": [
+      "app.py"
+    ]
+  },
+  {
+    "timestamp": "2026-10-23 15:34:05",
+    "command": "python examples/broken_project/app.py",
+    "success": true,
+    "duration_seconds": 1.39,
+    "attempts": [
+      {
+        "attempt": 1,
+        "error_type": "NameError",
+        "error_message": "name 'math' is not defined. Did you forget to import 'math'?",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_project\\app.py",
+        "file_name": "app.py",
+        "line_number": 10,
+        "explanation": "Auto-imported standard library module 'math'",
+        "diff": "--- a/app.py+++ b/app.py@@ -1,3 +1,4 @@+import math\n # Sample Project with Bugs to demonstrate AI Self-Healing CLI\n \n def calculate_price(quantity, unit_cost):\n",
+        "before_code": "# Sample Project with Bugs to demonstrate AI Self-Healing CLI\n\ndef calculate_price(quantity, unit_cost):\n    return quantity * unit_cost\n\ndef process_inventory():\n    print(\"Starting inventory pipeline...\")\n\n    # Bug 1: Missing standard import (math is not imported)\n    print(f\"Calculating variance: {math.sqrt(64)}\")\n\n    # Bug 2: Zero division without guard\n    total_users = 0\n    active_users = 100\n    engagement_rate = active_users / total_users\n    print(f\"Engagement Rate: {engagement_rate}\")\n\n    # Bug 3: Typo calling defined function\n    final_cost = calculat_price(10, 5)\n    print(f\"Final Cost: {final_cost}\")\n\n    print(\"Pipeline completed successfully!\")\n\nif __name__ == \"__main__\":\n    process_inventory()\n",
+        "after_code": "import math\n# Sample Project with Bugs to demonstrate AI Self-Healing CLI\n\ndef calculate_price(quantity, unit_cost):\n    return quantity * unit_cost\n\ndef process_inventory():\n    print(\"Starting inventory pipeline...\")\n\n    # Bug 1: Missing standard import (math is not imported)\n    print(f\"Calculating variance: {math.sqrt(64)}\")\n\n    # Bug 2: Zero division without guard\n    total_users = 0\n    active_users = 100\n    engagement_rate = active_users / total_users\n    print(f\"Engagement Rate: {engagement_rate}\")\n\n    # Bug 3: Typo calling defined function\n    final_cost = calculat_price(10, 5)\n    print(f\"Final Cost: {final_cost}\")\n\n    print(\"Pipeline completed successfully!\")\n\nif __name__ == \"__main__\":\n    process_inventory()\n"
+      },
+      {
+        "attempt": 2,
+        "error_type": "ZeroDivisionError",
+        "error_message": "division by zero",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_project\\app.py",
+        "file_name": "app.py",
+        "line_number": 16,
+        "explanation": "Added zero-division safety guard on denominator 'total_users'",
+        "diff": "--- a/app.py+++ b/app.py@@ -13,7 +13,7 @@     # Bug 2: Zero division without guard\n     total_users = 0\n     active_users = 100\n-    engagement_rate = active_users / total_users\n+    engagement_rate = (active_users / total_users if total_users != 0 else 0)\n     print(f\"Engagement Rate: {engagement_rate}\")\n \n     # Bug 3: Typo calling defined function\n",
+        "before_code": "import math\n# Sample Project with Bugs to demonstrate AI Self-Healing CLI\n\ndef calculate_price(quantity, unit_cost):\n    return quantity * unit_cost\n\ndef process_inventory():\n    print(\"Starting inventory pipeline...\")\n\n    # Bug 1: Missing standard import (math is not imported)\n    print(f\"Calculating variance: {math.sqrt(64)}\")\n\n    # Bug 2: Zero division without guard\n    total_users = 0\n    active_users = 100\n    engagement_rate = active_users / total_users\n    print(f\"Engagement Rate: {engagement_rate}\")\n\n    # Bug 3: Typo calling defined function\n    final_cost = calculat_price(10, 5)\n    print(f\"Final Cost: {final_cost}\")\n\n    print(\"Pipeline completed successfully!\")\n\nif __name__ == \"__main__\":\n    process_inventory()\n",
+        "after_code": "import math\n# Sample Project with Bugs to demonstrate AI Self-Healing CLI\n\ndef calculate_price(quantity, unit_cost):\n    return quantity * unit_cost\n\ndef process_inventory():\n    print(\"Starting inventory pipeline...\")\n\n    # Bug 1: Missing standard import (math is not imported)\n    print(f\"Calculating variance: {math.sqrt(64)}\")\n\n    # Bug 2: Zero division without guard\n    total_users = 0\n    active_users = 100\n    engagement_rate = (active_users / total_users if total_users != 0 else 0)\n    print(f\"Engagement Rate: {engagement_rate}\")\n\n    # Bug 3: Typo calling defined function\n    final_cost = calculat_price(10, 5)\n    print(f\"Final Cost: {final_cost}\")\n\n    print(\"Pipeline completed successfully!\")\n\nif __name__ == \"__main__\":\n    process_inventory()\n"
+      },
+      {
+        "attempt": 3,
+        "error_type": "NameError",
+        "error_message": "name 'calculat_price' is not defined. Did you mean: 'calculate_price'?",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_project\\app.py",
+        "file_name": "app.py",
+        "line_number": 20,
+        "explanation": "Corrected typo 'calculat_price' -> 'calculate_price'",
+        "diff": "--- a/app.py+++ b/app.py@@ -17,7 +17,7 @@     print(f\"Engagement Rate: {engagement_rate}\")\n \n     # Bug 3: Typo calling defined function\n-    final_cost = calculat_price(10, 5)\n+    final_cost = calculate_price(10, 5)\n     print(f\"Final Cost: {final_cost}\")\n \n     print(\"Pipeline completed successfully!\")\n",
+        "before_code": "import math\n# Sample Project with Bugs to demonstrate AI Self-Healing CLI\n\ndef calculate_price(quantity, unit_cost):\n    return quantity * unit_cost\n\ndef process_inventory():\n    print(\"Starting inventory pipeline...\")\n\n    # Bug 1: Missing standard import (math is not imported)\n    print(f\"Calculating variance: {math.sqrt(64)}\")\n\n    # Bug 2: Zero division without guard\n    total_users = 0\n    active_users = 100\n    engagement_rate = (active_users / total_users if total_users != 0 else 0)\n    print(f\"Engagement Rate: {engagement_rate}\")\n\n    # Bug 3: Typo calling defined function\n    final_cost = calculat_price(10, 5)\n    print(f\"Final Cost: {final_cost}\")\n\n    print(\"Pipeline completed successfully!\")\n\nif __name__ == \"__main__\":\n    process_inventory()\n",
+        "after_code": "import math\n# Sample Project with Bugs to demonstrate AI Self-Healing CLI\n\ndef calculate_price(quantity, unit_cost):\n    return quantity * unit_cost\n\ndef process_inventory():\n    print(\"Starting inventory pipeline...\")\n\n    # Bug 1: Missing standard import (math is not imported)\n    print(f\"Calculating variance: {math.sqrt(64)}\")\n\n    # Bug 2: Zero division without guard\n    total_users = 0\n    active_users = 100\n    engagement_rate = (active_users / total_users if total_users != 0 else 0)\n    print(f\"Engagement Rate: {engagement_rate}\")\n\n    # Bug 3: Typo calling defined function\n    final_cost = calculate_price(10, 5)\n    print(f\"Final Cost: {final_cost}\")\n\n    print(\"Pipeline completed successfully!\")\n\nif __name__ == \"__main__\":\n    process_inventory()\n"
+      }
+    ],
+    "output": "Starting inventory pipeline...\nCalculating variance: 8.0\nEngagement Rate: 0\nFinal Cost: 50\nPipeline completed successfully!",
+    "files_modified": [
+      "app.py"
+    ]
+  },
+  {
+    "timestamp": "2026-10-23 15:31:06",
+    "command": "python examples/broken_project/app.py",
+    "success": true,
+    "duration_seconds": 0.25,
+    "attempts": [],
+    "output": "Starting inventory pipeline...\nCalculating variance: 8.0\nEngagement Rate: 0\nFinal Cost: 50\nPipeline completed successfully!",
+    "files_modified": []
+  },
+  {
+    "timestamp": "2026-10-23 14:57:08",
+    "command": "python examples/broken_pipeline/pipeline.py",
+    "success": true,
+    "duration_seconds": 1.49,
+    "attempts": [
+      {
+        "attempt": 1,
+        "error_type": "NameError",
+        "error_message": "name 'time' is not defined. Did you forget to import 'time'?",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_pipeline\\pipeline.py",
+        "file_name": "pipeline.py",
+        "line_number": 7,
+        "explanation": "Auto-imported standard library module 'time'",
+        "diff": "--- a/pipeline.py+++ b/pipeline.py@@ -1,3 +1,4 @@+import time\n # Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n \n def run_etl_pipeline(records):\n",
+        "before_code": "# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = records[0]\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n",
+        "after_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = records[0]\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n"
+      },
+      {
+        "attempt": 2,
+        "error_type": "IndexError",
+        "error_message": "list index out of range",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_pipeline\\pipeline.py",
+        "file_name": "pipeline.py",
+        "line_number": 11,
+        "explanation": "Added safe list bounds check: len(records) > 0",
+        "diff": "--- a/pipeline.py+++ b/pipeline.py@@ -8,7 +8,7 @@     time.sleep(0.1)\n \n     # Bug 2: IndexError on empty record slice\n-    primary_record = records[0]\n+    primary_record = (records[0] if len(records) > 0 else None)\n     print(f\"Primary record identifier: {primary_record}\")\n \n     # Bug 3: ZeroDivisionError on batch performance calculation\n",
+        "before_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = records[0]\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n",
+        "after_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = (records[0] if len(records) > 0 else None)\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n"
+      },
+      {
+        "attempt": 3,
+        "error_type": "ZeroDivisionError",
+        "error_message": "division by zero",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_pipeline\\pipeline.py",
+        "file_name": "pipeline.py",
+        "line_number": 17,
+        "explanation": "Added zero-division safety guard on denominator 'total_duration_sec'",
+        "diff": "--- a/pipeline.py+++ b/pipeline.py@@ -14,7 +14,7 @@     # Bug 3: ZeroDivisionError on batch performance calculation\n     total_duration_sec = 0\n     records_count = 50\n-    throughput = records_count / total_duration_sec\n+    throughput = (records_count / total_duration_sec if total_duration_sec != 0 else 0)\n     print(f\"Batch throughput: {throughput} records/sec\")\n \n     print(\"ETL ingestion finished successfully!\")\n",
+        "before_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = (records[0] if len(records) > 0 else None)\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = records_count / total_duration_sec\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n",
+        "after_code": "import time\n# Broken Data Pipeline - Demonstrating AI Code Healing on ETL/Batch Processing\n\ndef run_etl_pipeline(records):\n    print(\"Initiating ETL batch ingestion...\")\n\n    # Bug 1: Missing standard import time\n    time.sleep(0.1)\n\n    # Bug 2: IndexError on empty record slice\n    primary_record = (records[0] if len(records) > 0 else None)\n    print(f\"Primary record identifier: {primary_record}\")\n\n    # Bug 3: ZeroDivisionError on batch performance calculation\n    total_duration_sec = 0\n    records_count = 50\n    throughput = (records_count / total_duration_sec if total_duration_sec != 0 else 0)\n    print(f\"Batch throughput: {throughput} records/sec\")\n\n    print(\"ETL ingestion finished successfully!\")\n\nif __name__ == \"__main__\":\n    run_etl_pipeline([])\n"
+      }
+    ],
+    "output": "Initiating ETL batch ingestion...\nPrimary record identifier: None\nBatch throughput: 0 records/sec\nETL ingestion finished successfully!",
+    "files_modified": [
+      "pipeline.py"
+    ]
+  },
+  {
+    "timestamp": "2026-10-23 14:56:46",
+    "command": "python examples/broken_api/app.py",
+    "success": true,
+    "duration_seconds": 1.34,
+    "attempts": [
+      {
+        "attempt": 1,
+        "error_type": "NameError",
+        "error_message": "name 'json' is not defined. Did you forget to import 'json'?",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_api\\app.py",
+        "file_name": "app.py",
+        "line_number": 6,
+        "explanation": "Auto-imported standard library module 'json'",
+        "diff": "--- a/app.py+++ b/app.py@@ -1,3 +1,4 @@+import json\n # Broken API Service - Demonstrating AI Code Healing on Web Services\n \n def parse_user_request(payload):\n",
+        "before_code": "# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data[\"role\"]\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n",
+        "after_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data[\"role\"]\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n"
+      },
+      {
+        "attempt": 2,
+        "error_type": "KeyError",
+        "error_message": "'role'",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_api\\app.py",
+        "file_name": "app.py",
+        "line_number": 11,
+        "explanation": "Replaced direct key indexing with safe dictionary lookup: data.get(\"role\", None)",
+        "diff": "--- a/app.py+++ b/app.py@@ -8,7 +8,7 @@ \n     # Bug 2: KeyError on missing dictionary key\n     user_id = data[\"user_id\"]\n-    role = data[\"role\"]\n+    role = data.get(\"role\", None)\n     print(f\"User: {user_id}, Role: {role}\")\n \n     # Bug 3: TypeError string concatenation with int\n",
+        "before_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data[\"role\"]\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n",
+        "after_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data.get(\"role\", None)\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n"
+      },
+      {
+        "attempt": 3,
+        "error_type": "TypeError",
+        "error_message": "can only concatenate str (not \"int\") to str",
+        "file_path": "D:\\SUDHARSAN\\PROJECTS\\self-healing-system\\ai-code-healer\\examples\\broken_api\\app.py",
+        "file_name": "app.py",
+        "line_number": 16,
+        "explanation": "Wrapped variable 'status_code' with str() to fix concatenation type mismatch",
+        "diff": "--- a/app.py+++ b/app.py@@ -13,7 +13,7 @@ \n     # Bug 3: TypeError string concatenation with int\n     status_code = 200\n-    message = \"Request processed successfully with status \" + status_code\n+    message = \"Request processed successfully with status \" + str(status_code)\n     print(message)\n     return True\n \n",
+        "before_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data.get(\"role\", None)\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + status_code\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n",
+        "after_code": "import json\n# Broken API Service - Demonstrating AI Code Healing on Web Services\n\ndef parse_user_request(payload):\n    # Bug 1: Missing standard json import\n    print(\"Parsing payload JSON...\")\n    data = json.loads(payload)\n\n    # Bug 2: KeyError on missing dictionary key\n    user_id = data[\"user_id\"]\n    role = data.get(\"role\", None)\n    print(f\"User: {user_id}, Role: {role}\")\n\n    # Bug 3: TypeError string concatenation with int\n    status_code = 200\n    message = \"Request processed successfully with status \" + str(status_code)\n    print(message)\n    return True\n\nif __name__ == \"__main__\":\n    sample_payload = '{\"user_id\": \"usr_9982\"}'\n    parse_user_request(sample_payload)\n"
+      }
+    ],
+    "output": "Parsing payload JSON...\nUser: usr_9982, Role: None\nRequest processed successfully with status 200",
+    "files_modified": [
+      "app.py"
+    ]
+  }
+]

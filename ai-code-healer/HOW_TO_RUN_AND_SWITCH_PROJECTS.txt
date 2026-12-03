@@ -1,0 +1,80 @@
+================================================================================
+AI CODE HEALER: BASH & CLI GUIDE - HOW TO RUN AND SWITCH BROKEN PROJECTS
+================================================================================
+
+1. HOW TO LAUNCH THE WEB DASHBOARDS
+--------------------------------------------------------------------------------
+A. AI Code Healer Dashboard (Before vs After Diff Visualizer):
+   cd d:\SUDHARSAN\PROJECTS\self-healing-system\ai-code-healer
+   python run_dashboard.py
+   -> Open in Browser: http://localhost:8080
+
+B. Autonomous Infrastructure SRE Platform (Metrics, Topology, Chaos):
+   cd d:\SUDHARSAN\PROJECTS\self-healing-system\ai-self-healing-platform\backend
+   python run.py
+   -> Open in Browser: http://localhost:8000
+
+
+2. HOW TO RUN AND AUTO-HEAL EACH BROKEN PROJECT FROM THE CLI
+--------------------------------------------------------------------------------
+Open terminal in d:\SUDHARSAN\PROJECTS\self-healing-system\ai-code-healer
+
+PROJECT 1: Inventory & Price Calculator
+- Issues: Missing 'import math', ZeroDivisionError on engagement, function typo 'calculat_price'
+- Command:
+  python -m code_heal.cli run "python examples/broken_project/app.py"
+  (or via Windows launcher: .\code-heal.bat run "python examples/broken_project/app.py")
+
+PROJECT 2: REST API Request Processor
+- Issues: Missing 'import json', KeyError on data['role'], concatenation TypeError
+- Command:
+  python -m code_heal.cli run "python examples/broken_api/app.py"
+  (or via Windows launcher: .\code-heal.bat run "python examples/broken_api/app.py")
+
+PROJECT 3: ETL Batch Ingestion Pipeline
+- Issues: Missing 'import time', list IndexError on empty slice, zero-division on metrics
+- Command:
+  python -m code_heal.cli run "python examples/broken_pipeline/pipeline.py"
+  (or via Windows launcher: .\code-heal.bat run "python examples/broken_pipeline/pipeline.py")
+
+PROJECT 4: Metrics Metric Evaluator
+- Issues: Missing colon ':' SyntaxError, function call typo 'multply'
+- Command:
+  python -m code_heal.cli run "python examples/broken_calculator/calc.py"
+  (or via Windows launcher: .\code-heal.bat run "python examples/broken_calculator/calc.py")
+
+
+3. HOW TO SWITCH AND AUTO-HEAL YOUR OWN CUSTOM PROJECTS
+--------------------------------------------------------------------------------
+You can point AI Code Healer to ANY folder or script on your machine:
+
+A. In Any Python Project:
+   code-heal run "python path/to/your/broken_script.py"
+
+B. In a Node.js / JavaScript Project:
+   code-heal run "node server.js"
+
+C. In a Test Suite (Pytest / Jest):
+   code-heal run "pytest tests/"
+
+D. Run with Custom Working Directory:
+   code-heal run --cwd "C:/Projects/my-app" "python main.py"
+
+E. Interactive Mode (Prompt before applying patches):
+   code-heal run --interactive "python app.py"
+
+
+4. HOW TO RESET BROKEN PROJECTS BACK TO ORIGINAL BROKEN STATE
+--------------------------------------------------------------------------------
+If you want to re-test the healing process from scratch on any demo:
+
+A. From the Web Dashboard:
+   Simply click the "↺ Reset to Broken" button in http://localhost:8080
+
+B. From PowerShell:
+   Copy-Item examples\.templates\broken_project_app.py examples\broken_project\app.py -Force
+   Copy-Item examples\.templates\broken_api_app.py examples\broken_api\app.py -Force
+   Copy-Item examples\.templates\broken_pipeline_pipeline.py examples\broken_pipeline\pipeline.py -Force
+   Copy-Item examples\.templates\broken_calculator_calc.py examples\broken_calculator\calc.py -Force
+
+================================================================================

@@ -1,0 +1,3 @@
+[console_scripts]
+ai-fix = code_heal.cli:main
+code-heal = code_heal.cli:main
